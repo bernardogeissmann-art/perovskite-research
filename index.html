@@ -491,6 +491,49 @@ img{max-width:100%}
 @keyframes raysspin{to{transform:rotate(360deg)}}
 .looktoast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.25);width:max-content;max-width:calc(100% - 32px);text-align:center;animation:toastin .3s ease-out}
 @keyframes toastin{from{opacity:0;transform:translate(-50%,10px)}}
+
+/* ---------- solar-panel & semiconductor motifs ---------- */
+.hero,.phero{--gl:rgba(255,255,255,.075);--gf:rgba(255,255,255,.022);--gb:rgba(232,163,23,.16);--pb:rgba(255,255,255,.16);position:relative;overflow:hidden}
+[data-look="light"] .hero,[data-look="light"] .phero{--gl:rgba(28,23,20,.09);--gf:rgba(28,23,20,.03);--gb:rgba(185,124,0,.2);--pb:var(--line)}
+/* a tilted solar panel: cells, busbars, fingers, and a slow light sweep */
+.hero::before,.phero::before{content:"";position:absolute;left:28%;right:-25%;top:-10%;bottom:-60%;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(105deg,transparent 40%,rgba(255,214,120,.12) 50%,transparent 60%) 0 0/250% 100% no-repeat,
+    linear-gradient(90deg,var(--gl) 2px,transparent 2px) 0 0/72px 72px,
+    linear-gradient(0deg,var(--gl) 2px,transparent 2px) 0 0/72px 72px,
+    linear-gradient(90deg,transparent 23px,var(--gb) 23px 24.5px,transparent 24.5px 47px,var(--gb) 47px 48.5px,transparent 48.5px) 0 0/72px 72px,
+    repeating-linear-gradient(0deg,var(--gf) 0 1px,transparent 1px 6px);
+  transform:perspective(1100px) rotateX(58deg) rotateZ(-14deg);transform-origin:50% 0;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 60% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 60% 30%,#000 20%,transparent 75%);
+  animation:sweep 9s ease-in-out infinite}
+.phero::before{left:35%;top:-30%}
+.phero>.wrap{position:relative;z-index:1}
+@keyframes sweep{0%{background-position:130% 0,0 0,0 0,0 0,0 0}60%,100%{background-position:-30% 0,0 0,0 0,0 0,0 0}}
+@media (max-width:860px){.hero::before,.phero::before{left:-10%;right:-40%;opacity:.7}}
+
+/* pillars cut like monocrystalline wafer cells (clipped corners, busbars) */
+.pillar{--cut:11px;--cell:var(--film);border:0!important;border-radius:0;position:relative;isolation:isolate;background:var(--pb);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut))}
+.pillar::before{content:"";position:absolute;inset:1px;z-index:-1;
+  background:linear-gradient(90deg,transparent calc(33% - 1px),var(--gl) calc(33% - 1px) 33%,transparent 33% calc(66% - 1px),var(--gl) calc(66% - 1px) 66%,transparent 66%),repeating-linear-gradient(0deg,var(--gf) 0 1px,transparent 1px 7px),var(--cell);
+  clip-path:polygon(calc(var(--cut) - .4px) 0,calc(100% - var(--cut) + .4px) 0,100% calc(var(--cut) - .4px),100% calc(100% - var(--cut) + .4px),calc(100% - var(--cut) + .4px) 100%,calc(var(--cut) - .4px) 100%,0 calc(100% - var(--cut) + .4px),0 calc(var(--cut) - .4px))}
+.pillar.goal{--cell:var(--sun);background:var(--sun);box-shadow:none}
+.pillar.goal::before{background:linear-gradient(90deg,transparent calc(33% - 1px),rgba(0,0,0,.09) calc(33% - 1px) 33%,transparent 33% calc(66% - 1px),rgba(0,0,0,.09) calc(66% - 1px) 66%,transparent 66%),var(--sun)}
+
+/* brand mark: one tiny four-cell module */
+.dot{border-radius:2px;background:linear-gradient(90deg,transparent 5.5px,rgba(0,0,0,.45) 5.5px 6.5px,transparent 6.5px),linear-gradient(0deg,transparent 5.5px,rgba(0,0,0,.45) 5.5px 6.5px,transparent 6.5px),var(--sun)}
+
+/* stage numbers as chips with pins; the timeline as a circuit trace */
+.snum{border-radius:9px;position:relative;z-index:1;box-shadow:0 0 0 4px var(--bg)}
+.snum::before,.snum::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.snum::before{inset:-6px 11px;background:repeating-linear-gradient(90deg,var(--sun) 0 3px,transparent 3px 8px)}
+.snum::after{inset:11px -6px;background:repeating-linear-gradient(0deg,var(--sun) 0 3px,transparent 3px 8px)}
+.stage.future .snum{box-shadow:0 0 0 3px var(--sun) inset,0 0 0 4px var(--bg)}
+.stage::before{background:linear-gradient(var(--sun),var(--line) 70%);width:2px}
+.stage::after{content:"";position:absolute;left:24px;bottom:-2px;width:8px;height:8px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.stage:last-child::after{display:none}
+@media (max-width:480px){.snum{border-radius:8px}.snum::before{inset:-5px 9px}.snum::after{inset:9px -5px}.stage::after{display:none}}
+@media (prefers-reduced-motion: reduce){.hero::before,.phero::before{animation:none}}
 </style>
 </head>
 <body>
